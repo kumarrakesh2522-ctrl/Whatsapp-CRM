@@ -1,0 +1,17 @@
+services:
+  agenvy-crm:
+    build: .
+    container_name: agenvy-crm
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      SESSION_SECRET: "${SESSION_SECRET:-agenvy-commercial-change-this-secret-2026}"
+      WHATSAPP_VERIFY_TOKEN: "${WHATSAPP_VERIFY_TOKEN:-agenvy_verify_token_2026}"
+    volumes:
+      - agenvy_data:/app/data
+
+volumes:
+  agenvy_data:

@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agenvy PVT. LTD. — Commercial WhatsApp CRM</title>
+<style>
+  :root {
+    --bg: #f3f7f6;
+    --surface: #ffffff;
+    --surface-2: #f8fbfa;
+    --border: #dfeae7;
+    --text: #0f2421;
+    --text-muted: #58726d;
+    --brand-900: #052e2b;
+    --brand-800: #094741;
+    --brand-700: #0d665d;
+    --brand-600: #0f766e;
+    --brand-500: #14b8a6;
+    --brand-100: #d9f5f0;
+    --brand-50: #effcf9;
+    --amber-bg: #fff8e6;
+    --amber-border: #f5d076;
+    --amber-text: #92600a;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --shadow: 0 8px 24px rgba(5, 46, 43, 0.06);
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #071412;
+    --surface: #0c1f1c;
+    --surface-2: #112925;
+    --border: #1b3d37;
+    --text: #e6f4f1;
+    --text-muted: #8fb0aa;
+    --brand-100: #123c36;
+    --brand-50: #0f2e29;
+    --amber-bg: #2a210d;
+    --amber-border: #6b4f12;
+    --amber-text: #fcd34d;
+    --danger-bg: #2c1215;
+    --success-bg: #0c2b20;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button { cursor: pointer; border: none; background: none; }
+  .hidden { display: none !important; }
+
+  /* Login Split Screen */
+  .auth-wrap {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: var(--bg);
+  }
+  .auth-hero {
+    background: linear-gradient(145deg, #042825 0%, #0a4d46 55%, #0f766e 100%);
+    color: #fff;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-hero::after {
+    content: "";
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20,184,166,0.28), transparent 70%);
+    right: -120px; bottom: -120px;
+    pointer-events: none;
+  }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #042825;
+    box-shadow: 0 6px 18px rgba(20,184,166,0.35);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.14); color: #d9f5f0;
+  }
+  .hero-cards {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .hero-stat .val { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .auth-panel {
+    display: flex; align-items: center; justify-content: center; padding: 32px;
+  }
+  .auth-card {
+    width: 100%; max-width: 460px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .tab-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 4px; border-radius: 12px; margin: 18px 0;
+  }
+  .tab-btn {
+    padding: 9px 12px; border-radius: 9px; font-weight: 600; font-size: 13px;
+    color: var(--text-muted);
+  }
+  .tab-btn.active {
+    background: var(--surface); color: var(--brand-600);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  .input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    outline: none; transition: border-color 0.15s;
+  }
+  .input:focus { border-color: var(--brand-500); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 15px; border-radius: 10px; font-weight: 600; font-size: 13px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--brand-600); color: #fff; }
+  .btn-primary:hover { background: var(--brand-700); }
+  .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .btn-outline:hover { border-color: var(--brand-500); color: var(--brand-600); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .starter-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
+  }
+  .starter-tile {
+    text-align: left; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    font-size: 12px; transition: border-color 0.15s;
+  }
+  .starter-tile:hover { border-color: var(--brand-500); background: var(--brand-50); }
+  .starter-tile strong { display: block; color: var(--text); }
+  .starter-tile span { color: var(--text-muted); font-size: 11px; }
+
+  /* App Shell */
+  .app-shell { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 248px; flex-shrink: 0;
+    background: var(--brand-900); color: #d9f5f0;
+    display: flex; flex-direction: column;
+    padding: 18px 14px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-list { margin-top: 22px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+    color: #a9d5ce; transition: all 0.15s; text-align: left; width: 100%;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .nav-item.active { background: var(--brand-600); color: #fff; font-weight: 600; }
+  .nav-badge {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(20,184,166,0.25); color: #99f6e4;
+  }
+  .main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    height: 62px; background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cmd-trigger {
+    display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text-muted); font-size: 12.5px; min-width: 210px; justify-content: space-between;
+  }
+  .kbd {
+    font-size: 11px; padding: 2px 6px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .content { padding: 22px; flex: 1; overflow-y: auto; }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .dash-top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .stat-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .pastel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pastel-tile { border-radius: 14px; padding: 16px; border: 1px solid var(--border); }
+  .p-mint { background: #e8faf5; color: #064e3b; }
+  .p-sky { background: #eaf4ff; color: #1e3a8a; }
+  .p-amber { background: #fff6e5; color: #78350f; }
+  .p-violet { background: #f3ecff; color: #4c1d95; }
+  [data-theme="dark"] .p-mint { background: #0e2e27; color: #a7f3d0; }
+  [data-theme="dark"] .p-sky { background: #10243d; color: #bfdbfe; }
+  [data-theme="dark"] .p-amber { background: #2c200b; color: #fde68a; }
+  [data-theme="dark"] .p-violet { background: #231538; color: #ddd6fe; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: var(--brand-50); color: var(--brand-600); border: 1px solid var(--brand-100);
+  }
+  .tag-warn { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+  .tag-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(220,38,38,0.25); }
+  .tag-success { background: var(--success-bg); color: var(--success); border-color: rgba(5,150,105,0.25); }
+
+  /* Inbox 3-pane */
+  .inbox-layout {
+    display: grid; grid-template-columns: 300px 1fr 310px;
+    gap: 14px; height: calc(100vh - 108px); min-height: 540px;
+  }
+  .inbox-pane {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden;
+  }
+  .pane-head { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .queue-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+  .q-tab {
+    font-size: 11.5px; padding: 4px 8px; border-radius: 8px;
+    background: var(--surface-2); color: var(--text-muted); font-weight: 600;
+  }
+  .q-tab.active { background: var(--brand-600); color: #fff; }
+  .thread-list { flex: 1; overflow-y: auto; }
+  .thread-item {
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background 0.12s;
+  }
+  .thread-item:hover { background: var(--surface-2); }
+  .thread-item.active { background: var(--brand-50); border-left: 3px solid var(--brand-600); }
+  .msg-stream { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--surface-2); }
+  .bubble {
+    max-width: 74%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px;
+    position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .bubble.in { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .bubble.out { align-self: flex-end; background: var(--brand-600); color: #fff; border-bottom-right-radius: 4px; }
+  .bubble.note { align-self: center; max-width: 88%; background: var(--amber-bg); color: var(--amber-text); border: 1px dashed var(--amber-border); }
+  .bubble.sys { align-self: center; font-size: 11.5px; color: var(--text-muted); background: transparent; box-shadow: none; padding: 2px 8px; }
+  .composer { padding: 12px; border-top: 1px solid var(--border); background: var(--surface); position: relative; }
+  .macro-popup {
+    position: absolute; bottom: 100%; left: 12px; right: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); max-height: 180px; overflow-y: auto; z-index: 15;
+  }
+  .macro-opt { padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 12.5px; }
+  .macro-opt:hover { background: var(--brand-50); }
+
+  /* Pipeline Kanban */
+  .kanban { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .k-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; min-height: 420px; }
+  .k-col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; font-size: 13px; }
+  .deal-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px; margin-bottom: 9px; cursor: grab; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .deal-card:hover { border-color: var(--brand-500); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(4, 24, 21, 0.58);
+    display: grid; place-items: center; z-index: 50; padding: 16px;
+  }
+  .modal {
+    width: 100%; max-width: 520px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 60;
+    background: var(--brand-900); color: #fff; padding: 10px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+  }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--brand-600); border-radius: 999px; }
+
+  @media (max-width: 1100px) {
+    .inbox-layout { grid-template-columns: 260px 1fr; height: auto; }
+    .inbox-layout > :nth-child(3) { grid-column: 1 / -1; }
+    .dash-top, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .auth-wrap { grid-template-columns: 1fr; }
+    .auth-hero { display: none; }
+    .sidebar { display: none; }
+    .sidebar.mobile-open { display: flex; position: fixed; inset: 0 auto 0 0; z-index: 45; }
+    .inbox-layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-hero">
+    <div>
+      <div class="brand-lockup">
+        <div class="brand-badge">A</div>
+        <div>
+          <div style="font-size:19px;font-weight:800;letter-spacing:-0.02em;">Agenvy PVT. LTD.</div>
+          <div style="font-size:12px;color:#99f6e4;">Enterprise WhatsApp CRM Suite</div>
+        </div>
+      </div>
+      <div style="margin-top:26px;">
+        <span class="pill">● All Networks · Commercial Edition</span>
+        <h1 style="font-size:34px;line-height:1.15;margin-top:14px;font-weight:800;">
+          Shared Team Inbox, Deal Pipeline &amp; AI Reply Copilot.
+        </h1>
+        <p style="margin-top:12px;color:#c7ece6;max-width:460px;font-size:14.5px;">
+          Built for high-velocity commercial teams. Route customer conversations, enforce 24-hour Meta WhatsApp compliance, track revenue deals, and automate KB-grounded AI replies.
+        </p>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-stat"><div style="font-size:12px;color:#99f6e4;">Messages Processed</div><div class="val">250,000+</div></div>
+        <div class="hero-stat"><div style="font-size:12px;color:#99f6e4;">Delivery Rate</div><div class="val">98.4%</div></div>
+        <div class="hero-stat"><div style="font-size:12px;color:#99f6e4;">Network Binding</div><div class="val">0.0.0.0:3000</div></div>
+        <div class="hero-stat"><div style="font-size:12px;color:#99f6e4;">Security</div><div class="val">scrypt + HMAC</div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#99f6e4;">
+      © 2026 Agenvy PVT. LTD. · Commercial All-Network Deployment Ready
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h2 style="font-size:21px;font-weight:800;">Commercial Workspace</h2>
+          <p style="font-size:12.5px;color:var(--text-muted);">Sign in to Agenvy PVT. LTD. CRM</p>
+        </div>
+        <span class="tag">All Networks</span>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabSignIn" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Register User</button>
+      </div>
+
+      <div id="authError" class="tag tag-danger hidden" style="width:100%;padding:8px 12px;border-radius:10px;margin-bottom:12px;"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>Work Email / Username</label>
+          <input class="input" id="loginEmail" type="email" required placeholder="admin@agenvy.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input class="input" id="loginPassword" type="password" required placeholder="••••••••" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:11px;" type="submit">Sign In to Dashboard</button>
+
+        <div style="margin-top:18px;">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Starter Commercial Credentials (Click to Autofill)</div>
+          <div class="starter-grid">
+            <button type="button" class="starter-tile" onclick="fillLogin('admin@agenvy.com','Agenvy@2026')">
+              <strong>Super Admin</strong><span>admin@agenvy.com</span>
+            </button>
+            <button type="button" class="starter-tile" onclick="fillLogin('pranav@agenvy.com','Sales@2026')">
+              <strong>Sales Manager</strong><span>pranav@agenvy.com</span>
+            </button>
+            <button type="button" class="starter-tile" onclick="fillLogin('priya@agenvy.com','Team@2026')">
+              <strong>Account Executive</strong><span>priya@agenvy.com</span>
+            </button>
+            <button type="button" class="starter-tile" onclick="fillLogin('ananya@agenvy.com','Support@2026')">
+              <strong>Support Lead</strong><span>ananya@agenvy.com</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="field">
+          <label>Full Name</label>
+          <input class="input" id="regName" required placeholder="Rohan Mehta" />
+        </div>
+        <div class="field">
+          <label>Work Email</label>
+          <input class="input" id="regEmail" type="email" required placeholder="rohan@agenvy.com" />
+        </div>
+        <div class="field">
+          <label>Role</label>
+          <select class="input" id="regRole">
+            <option>Account Executive</option>
+            <option>Sales Manager</option>
+            <option>Support Lead</option>
+            <option>Super Admin</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Password (min 6 chars)</label>
+          <input class="input" id="regPassword" type="password" minlength="6" required placeholder="Create password" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:11px;" type="submit">Create Commercial Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-lockup">
+      <div class="brand-badge">A</div>
+      <div>
+        <div style="font-weight:800;font-size:15px;">Agenvy PVT. LTD.</div>
+        <div style="font-size:11px;color:#99f6e4;">All Networks · Commercial</div>
+      </div>
+    </div>
+    <nav class="nav-list" id="navList"></nav>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:12px;font-size:12px;">
+      <div id="sidebarUser" style="font-weight:700;color:#fff;"></div>
+      <div id="sidebarRole" style="color:#99f6e4;font-size:11px;"></div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-outline btn-sm" id="mobileMenuBtn" onclick="toggleMobileMenu()" style="display:none;">☰</button>
+        <h2 id="pageTitle" style="font-size:17px;font-weight:800;">Executive Dashboard</h2>
+        <span class="tag" id="apiSyncBadge">Live API Synced</span>
+      </div>
+      <div class="topbar-right">
+        <button class="cmd-trigger" onclick="openCmdPalette()">
+          <span>Quick jump...</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button class="btn btn-outline btn-sm" id="currencyBtn" onclick="toggleCurrency()">₹ INR</button>
+        <button class="btn btn-outline btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+        <button class="btn btn-outline btn-sm" onclick="logout()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+  </div>
+</div>
+
+<!-- MODAL & COMMAND PALETTE -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STAGES = ['New Lead', 'Qualified', 'Demo Booked', 'Proposal Sent', 'Won', 'Lost'];
+const STAGE_WEIGHTS = { 'New Lead': 0.15, 'Qualified': 0.35, 'Demo Booked': 0.55, 'Proposal Sent': 0.75, 'Won': 1, 'Lost': 0 };
+
+let authToken = localStorage.getItem('agenvy_token') || '';
+let currentUser = JSON.parse(localStorage.getItem('agenvy_user') || 'null');
+let activeView = 'dashboard';
+let currency = 'INR';
+let theme = localStorage.getItem('agenvy_theme') || 'light';
+let inboxFilter = { queue: 'open', search: '', label: 'all', sort: 'newest' };
+let activeThreadId = null;
+let composerMode = 'reply'; // 'reply' | 'note'
+let pipelineMode = 'kanban'; // 'kanban' | 'table'
+let copilotTone = 'Consultative';
+let copilotDraft = '';
+let copilotSummary = '';
+let state = null;
+
+document.documentElement.setAttribute('data-theme', theme);
+
+function defaultState() {
+  const now = Date.now();
+  return {
+    metrics: {
+      totalMessages: 250000,
+      sent: 148200,
+      received: 101800,
+      read: 139400,
+      deliveryRate: 98.4,
+      autoReplies: 18420
+    },
+    device: {
+      paired: true,
+      phone: '+91 98201 44000',
+      label: 'Agenvy Official Business Line',
+      lastSync: 'Just now'
+    },
+    settings: {
+      slaMinutes: 15,
+      agentAvailability: {
+        'Aarav Sharma': true,
+        'Pranav Kulkarni': true,
+        'Priya Nair': true,
+        'Ananya Iyer': true
+      }
+    },
+    kbRules: [
+      { id: 'kb1', keyword: 'pricing', title: 'Enterprise Pricing Tier', answer: 'Our Agenvy Commercial Plan starts at ₹24,999/month for up to 15 team seats, unlimited WhatsApp templates, and AI Reply Copilot.' },
+      { id: 'kb2', keyword: 'demo', title: 'Book Live Demo', answer: 'We can host a 20-minute walkthrough tomorrow at 11:30 AM IST or 4:00 PM IST. Which slot works best for your team?' },
+      { id: 'kb3', keyword: 'api', title: 'Meta Cloud API Setup', answer: 'Agenvy connects directly to Meta WhatsApp Cloud API with webhook verification, 24-hour window compliance, and zero per-message markup.' },
+      { id: 'kb4', keyword: 'gst', title: 'GST & Invoicing', answer: 'All commercial invoices include 18% GST with HSN/SAC codes and net-15 enterprise billing options.' }
+    ],
+    templates: [
+      { id: 'tpl1', name: 'welcome_enterprise_v2', category: 'UTILITY', status: 'APPROVED', body: 'Hello {{first_name}}, thank you for connecting with Agenvy PVT. LTD. Reply here anytime to resume your {{company}} onboarding.' },
+      { id: 'tpl2', name: 'demo_reminder_24h', category: 'UTILITY', status: 'APPROVED', body: 'Hi {{first_name}}, quick reminder for your Agenvy WhatsApp CRM demo for {{company}}. Reply YES to confirm!' },
+      { id: 'tpl3', name: 'proposal_followup', category: 'MARKETING', status: 'APPROVED', body: 'Hi {{first_name}}, checking in on the {{deal_value}} proposal for {{company}}. Let us know if you need any commercial adjustments.' }
+    ],
+    macros: [
+      { id: 'mac1', slash: '/intro', title: 'Warm Introduction', text: 'Hi {{first_name}}, this is {{agent_name}} from Agenvy PVT. LTD. Happy to help {{company}} scale on WhatsApp!' },
+      { id: 'mac2', slash: '/pricing', title: 'Commercial Pricing', text: 'Hi {{first_name}}, our commercial tier for {{company}} is {{deal_value}} annually with full Meta Cloud API & AI Copilot included.' },
+      { id: 'mac3', slash: '/demo', title: 'Schedule Demo', text: 'Hi {{first_name}}, would tomorrow at 11:30 AM IST work for a quick Agenvy CRM walkthrough for {{company}}?' }
+    ],
+    campaigns: [
+      { id: 'cmp1', name: 'Q4 Enterprise Renewal', audience: '420 Contacts', sent: 420, delivered: 414, read: 368, status: 'Completed' },
+      { id: 'cmp2', name: 'Meta Cloud API Webinar', audience: '1,250 Leads', sent: 1250, delivered: 1228, read: 980, status: 'Running' },
+      { id: 'cmp3', name: 'BFSI Compliance Launch', audience: '680 Accounts', sent: 0, delivered: 0, read: 0, status: 'Scheduled' }
+    ],
+    contacts: [
+      { id: 'cnt1', name: 'Riya Deshmukh', phone: '+91 98112 33401', company: 'FinEdge Labs', gender: 'Female', segment: 'Enterprise', email: 'riya@finedge.in' },
+      { id: 'cnt2', name: 'Vikram Joshi', phone: '+91 98220 77812', company: 'NovaRetail Pvt Ltd', gender: 'Male', segment: 'Mid-Market', email: 'vikram@novaretail.in' },
+      { id: 'cnt3', name: 'Meera Krishnan', phone: '+91 98450 99123', company: 'CloudPulse India', gender: 'Female', segment: 'Enterprise', email: 'meera@cloudpulse.io' },
+      { id: 'cnt4', name: 'Kabir Malhotra', phone: '+91 99100 54321', company: 'Apex Logistics', gender: 'Male', segment: 'SMB', email: 'kabir@apexlog.com' }
+    ],
+    deals: [
+      { id: 'dl1', title: 'FinEdge 25-Seat Rollout', company: 'FinEdge Labs', contactId: 'cnt1', stage: 'Proposal Sent', valueInr: 360000, owner: 'Aarav Sharma', staleDays: 1 },
+      { id: 'dl2', title: 'NovaRetail Omnichannel', company: 'NovaRetail Pvt Ltd', contactId: 'cnt2', stage: 'Demo Booked', valueInr: 220000, owner: 'Pranav Kulkarni', staleDays: 6 },
+      { id: 'dl3', title: 'CloudPulse AI Support', company: 'CloudPulse India', contactId: 'cnt3', stage: 'Qualified', valueInr: 480000, owner: 'Priya Nair', staleDays: 2 },
+      { id: 'dl4', title: 'Apex Fleet Alerts', company: 'Apex Logistics', contactId: 'cnt4', stage: 'Won', valueInr: 185000, owner: 'Aarav Sharma', staleDays: 0 }
+    ],
+    threads: [
+      {
+        id: 'th1', contactId: 'cnt1', status: 'open', owner: 'Aarav Sharma', aiMode: 'Copilot',
+        labels: ['Enterprise', 'Hot Lead'], unread: 2,
+        windowExpiresAt: now + 18 * 3600 * 1000,
+        lastMessageAt: now - 4 * 60 * 1000,
+        tasks: ['Send GST commercial quote', 'Confirm security review call'],
+        messages: [
+          { id: 'm1', type: 'in', text: 'Hi team, we need pricing for 25 agents on WhatsApp Cloud API with AI replies.', ts: now - 15 * 60 * 1000 },
+          { id: 'm2', type: 'note', text: '@Pranav Kulkarni FinEdge is ready for commercial proposal today.', ts: now - 10 * 60 * 1000, author: 'Aarav Sharma' },
+          { id: 'm3', type: 'in', text: 'Also do you support GST invoicing and custom webhook events?', ts: now - 4 * 60 * 1000 }
+        ]
+      },
+      {
+        id: 'th2', contactId: 'cnt2', status: 'open', owner: 'Unassigned', aiMode: 'Auto',
+        labels: ['24h Expired', 'Mid-Market'], unread: 1,
+        windowExpiresAt: now - 3 * 3600 * 1000, // Expired 24h window!
+        lastMessageAt: now - 28 * 3600 * 1000,
+        tasks: ['Re-engage using approved template'],
+        messages: [
+          { id: 'm4', type: 'in', text: 'Can we book a demo for our retail support desk?', ts: now - 29 * 3600 * 1000 },
+          { id: 'm5', type: 'out', text: 'Sure Vikram! Sharing our demo calendar slots shortly.', ts: now - 28 * 3600 * 1000, tick: 'read' }
+        ]
+      },
+      {
+        id: 'th3', contactId: 'cnt3', status: 'open', owner: 'Priya Nair', aiMode: 'Copilot',
+        labels: ['API', 'Enterprise'], unread: 0,
+        windowExpiresAt: now + 22 * 3600 * 1000,
+        lastMessageAt: now - 42 * 60 * 1000,
+        tasks: ['Share Meta API architecture PDF'],
+        messages: [
+          { id: 'm6', type: 'in', text: 'Please share your Meta API integration checklist.', ts: now - 50 * 60 * 1000 },
+          { id: 'm7', type: 'out', text: 'Attached! Let us know if your engineering team needs a walkthrough.', ts: now - 42 * 60 * 1000, tick: 'read', attachment: 'Agenvy_Meta_API_Checklist.pdf' }
+        ]
+      },
+      {
+        id: 'th4', contactId: 'cnt4', status: 'resolved', owner: 'Ananya Iyer', aiMode: 'Manual',
+        labels: ['Won'], unread: 0,
+        windowExpiresAt: now + 10 * 3600 * 1000,
+        lastMessageAt: now - 120 * 60 * 1000,
+        tasks: [],
+        messages: [
+          { id: 'm8', type: 'in', text: 'Payment processed! Thanks for the fast onboarding.', ts: now - 125 * 60 * 1000 },
+          { id: 'm9', type: 'out', text: 'Welcome aboard Apex Logistics! Your WhatsApp line is live.', ts: now - 120 * 60 * 1000, tick: 'read' }
+        ]
+      }
+    ],
+    auditLogs: [
+      { id: 'al1', ts: new Date(now - 3600 * 1000).toISOString(), text: 'Aarav Sharma logged in from Commercial All-Network Gateway' },
+      { id: 'al2', ts: new Date(now - 1800 * 1000).toISOString(), text: 'Deal "Apex Fleet Alerts" moved to Won by Aarav Sharma' }
+    ]
+  };
+}
+
+function fmtMoney(inr) {
+  if (currency === 'USD') {
+    const usd = Math.round(inr / 84);
+    return '$' + usd.toLocaleString('en-US');
+  }
+  return '₹' + Number(inr || 0).toLocaleString('en-IN');
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+  const res = await fetch(path, { ...opts, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+async function persistState() {
+  localStorage.setItem('agenvy_state', JSON.stringify(state));
+  if (!authToken) return;
+  try {
+    await api('/api/state', { method: 'PUT', body: JSON.stringify({ state }) });
+    document.getElementById('apiSyncBadge').textContent = 'Live API Synced';
+  } catch {
+    document.getElementById('apiSyncBadge').textContent = 'Local Cache Mode';
+  }
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('tabSignIn').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('authError').classList.add('hidden');
+}
+
+function fillLogin(email, pass) {
+  document.getElementById('loginEmail').value = email;
+  document.getElementById('loginPassword').value = pass;
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('authError');
+  errEl.classList.add('hidden');
+  try {
+    const res = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    authToken = res.token;
+    currentUser = res.user;
+    localStorage.setItem('agenvy_token', authToken);
+    localStorage.setItem('agenvy_user', JSON.stringify(currentUser));
+    await enterApp();
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  }
+}
+
+async function handleRegister(e) {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const role = document.getElementById('regRole').value;
+  const password = document.getElementById('regPassword').value;
+  const errEl = document.getElementById('authError');
+  errEl.classList.add('hidden');
+  try {
+    const res = await api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, email, role, password }) });
+    authToken = res.token;
+    currentUser = res.user;
+    localStorage.setItem('agenvy_token', authToken);
+    localStorage.setItem('agenvy_user', JSON.stringify(currentUser));
+    await enterApp();
+    toast(`Welcome, ${currentUser.name}!`);
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  }
+}
+
+function logout() {
+  authToken = '';
+  currentUser = null;
+  localStorage.removeItem('agenvy_token');
+  localStorage.removeItem('agenvy_user');
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+}
+
+async function enterApp() {
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  document.getElementById('sidebarUser').textContent = currentUser.name;
+  document.getElementById('sidebarRole').textContent = `${currentUser.role} · All Networks`;
+
+  try {
+    const remote = await api('/api/state');
+    if (remote.state) {
+      state = remote.state;
+    } else {
+      state = JSON.parse(localStorage.getItem('agenvy_state') || 'null') || defaultState();
+      await persistState();
+    }
+  } catch {
+    state = JSON.parse(localStorage.getItem('agenvy_state') || 'null') || defaultState();
+  }
+  if (!activeThreadId && state.threads.length) activeThreadId = state.threads[0].id;
+  if (window.innerWidth <= 820) document.getElementById('mobileMenuBtn').style.display = 'inline-flex';
+  renderNav();
+  renderView();
+}
+
+function toggleMobileMenu() {
+  document.getElementById('sidebar').classList.toggle('mobile-open');
+}
+
+function toggleTheme() {
+  theme = theme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('agenvy_theme', theme);
+  document.getElementById('themeBtn').textContent = theme === 'light' ? '🌙 Dark' : '☀️ Light';
+}
+
+function toggleCurrency() {
+  currency = currency === 'INR' ? 'USD' : 'INR';
+  document.getElementById('currencyBtn').textContent = currency === 'INR' ? '₹ INR' : '$ USD';
+  renderView();
+}
+
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'inbox', label: 'Shared Inbox', badge: () => state.threads.filter(t => t.status === 'open').length },
+  { id: 'pipeline', label: 'Deal Pipeline', badge: () => state.deals.filter(d => d.stage !== 'Won' && d.stage !== 'Lost').length },
+  { id: 'device', label: 'Device' },
+  { id: 'campaigns', label: 'Campaigns' },
+  { id: 'templates', label: 'Message Templates' },
+  { id: 'ai', label: 'AI Replies' },
+  { id: 'reports', label: 'Reports' },
+  { id: 'contacts', label: 'Contacts' },
+  { id: 'settings', label: 'Settings' }
+];
+
+function renderNav() {
+  const nav = document.getElementById('navList');
+  nav.innerHTML = NAV_ITEMS.map(item => `
+    <button class="nav-item ${activeView === item.id ? 'active' : ''}" onclick="setView('${item.id}')">
+      <span>${item.label}</span>
+      ${item.badge ? `<span class="nav-badge">${item.badge()}</span>` : ''}
+    </button>
+  `).join('');
+}
+
+function setView(id) {
+  activeView = id;
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  const titles = {
+    dashboard: 'Executive Dashboard', inbox: 'Shared Team Inbox', pipeline: 'Deal Pipeline',
+    device: 'Connected WhatsApp Device', campaigns: 'Broadcast Campaigns', templates: 'Message Templates',
+    ai: 'AI Reply Copilot & Knowledge Base', reports: 'Reports & Audit Log', contacts: 'Contacts Directory', settings: 'Workspace Settings'
+  };
+  document.getElementById('pageTitle').textContent = titles[id] || 'Agenvy CRM';
+  renderNav();
+  renderView();
+}
+
+function renderView() {
+  const root = document.getElementById('mainContent');
+  if (activeView === 'dashboard') return renderDashboard(root);
+  if (activeView === 'inbox') return renderInbox(root);
+  if (activeView === 'pipeline') return renderPipeline(root);
+  if (activeView === 'device') return renderDevice(root);
+  if (activeView === 'campaigns') return renderCampaigns(root);
+  if (activeView === 'templates') return renderTemplates(root);
+  if (activeView === 'ai') return renderAI(root);
+  if (activeView === 'reports') return renderReports(root);
+  if (activeView === 'contacts') return renderContacts(root);
+  if (activeView === 'settings') return renderSettings(root);
+}
+
+function renderDashboard(root) {
+  const femaleCount = state.contacts.filter(c => c.gender === 'Female').length;
+  const maleCount = state.contacts.filter(c => c.gender === 'Male').length;
+  const totalC = Math.max(1, femaleCount + maleCount);
+  const femalePct = Math.round((femaleCount / totalC) * 100);
+  const activeDeals = state.deals.filter(d => d.stage !== 'Won' && d.stage !== 'Lost').length;
+
+  root.innerHTML = `
+    <div class="dash-top">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-size:12.5px;color:var(--text-muted);font-weight:600;">Total Message</div>
+            <div style="font-size:34px;font-weight:800;letter-spacing:-0.02em;margin-top:4px;">${state.metrics.totalMessages.toLocaleString()}</div>
+          </div>
+          <span class="tag tag-success">▲ +14.2% this month</span>
+        </div>
+        <div class="stat-bar">
+          <div><div style="font-size:11.5px;color:var(--text-muted);">Sent Message</div><div style="font-size:18px;font-weight:800;">${state.metrics.sent.toLocaleString()}</div></div>
+          <div><div style="font-size:11.5px;color:var(--text-muted);">Received</div><div style="font-size:18px;font-weight:800;">${state.metrics.received.toLocaleString()}</div></div>
+          <div><div style="font-size:11.5px;color:var(--text-muted);">Read</div><div style="font-size:18px;font-weight:800;">${state.metrics.read.toLocaleString()}</div></div>
+          <div><div style="font-size:11.5px;color:var(--text-muted);">Delivery Rate</div><div style="font-size:18px;font-weight:800;color:var(--success);">${state.metrics.deliveryRate}%</div></div>
+        </div>
+      </div>
+
+      <div class="pastel-grid">
+        <div class="pastel-tile p-mint" onclick="setView('campaigns')" style="cursor:pointer;">
+          <div style="font-size:12px;font-weight:600;">Total campaigns</div>
+          <div style="font-size:26px;font-weight:800;margin-top:6px;">${state.campaigns.length}</div>
+        </div>
+        <div class="pastel-tile p-sky" onclick="setView('ai')" style="cursor:pointer;">
+          <div style="font-size:12px;font-weight:600;">Auto Reply</div>
+          <div style="font-size:26px;font-weight:800;margin-top:6px;">${state.metrics.autoReplies.toLocaleString()}</div>
+        </div>
+        <div class="pastel-tile p-amber" onclick="setView('templates')" style="cursor:pointer;">
+          <div style="font-size:12px;font-weight:600;">Templates</div>
+          <div style="font-size:26px;font-weight:800;margin-top:6px;">${state.templates.length}</div>
+        </div>
+        <div class="pastel-tile p-violet" onclick="setView('pipeline')" style="cursor:pointer;">
+          <div style="font-size:12px;font-weight:600;">Active Deals</div>
+          <div style="font-size:26px;font-weight:800;margin-top:6px;">${activeDeals}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:15px;font-weight:700;">Connected Device</h3>
+          <span class="tag ${state.device.paired ? 'tag-success' : 'tag-danger'}">${state.device.paired ? '● Paired' : '● Unpaired'}</span>
+        </div>
+        <div style="margin:14px 0;">
+          <div style="font-weight:700;font-size:16px;">${state.device.phone}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">${state.device.label} · Sync: ${state.device.lastSync}</div>
+        </div>
+        <button class="btn ${state.device.paired ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleDevicePair()">
+          ${state.device.paired ? 'Unpair Device' : 'Pair Again'}
+        </button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:15px;font-weight:700;">Report</h3>
+          <button class="btn btn-outline btn-sm" onclick="setView('reports')">View Report</button>
+        </div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>This Week</span><strong>14,820 msgs</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Last Week</span><strong>11,940 msgs</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:68%;opacity:0.5;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:15px;font-weight:700;">Total Contacts</h3>
+          <span class="tag">${state.contacts.length} Active</span>
+        </div>
+        <div style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
+            <span>Female (${femalePct}%)</span>
+            <span>Male (${100 - femalePct}%)</span>
+          </div>
+          <div class="bar-track" style="height:14px;display:flex;">
+            <div style="width:${femalePct}%;background:#14b8a6;"></div>
+            <div style="width:${100 - femalePct}%;background:#0f766e;opacity:0.45;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:8px;">
+            <span>${femaleCount} Female Contacts</span>
+            <span>${maleCount} Male Contacts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleDevicePair() {
+  state.device.paired = !state.device.paired;
+  state.device.lastSync = state.device.paired ? 'Just now' : 'Disconnected';
+  persistState();
+  renderView();
+  toast(state.device.paired ? 'WhatsApp Business line paired!' : 'Device unpaired');
+}
+
+function getContact(id) {
+  return state.contacts.find(c => c.id === id) || { name: 'Unknown', company: '—', phone: '—' };
+}
+
+function generateAiReply(thread, tone, customInstruction = '') {
+  const lastIn = [...thread.messages].reverse().find(m => m.type === 'in');
+  const txt = (lastIn ? lastIn.text : '').toLowerCase();
+  const contact = getContact(thread.contactId);
+  const matchedKb = state.kbRules.find(r => txt.includes(r.keyword.toLowerCase()));
+  const intent = txt.includes('pricing') ? 'Pricing Inquiry' : txt.includes('demo') ? 'Demo Request' : txt.includes('api') || txt.includes('gst') ? 'Technical / Billing' : 'General Inquiry';
+  const sentiment = txt.includes('thanks') || txt.includes('ready') ? 'Positive' : 'Neutral / Curious';
+
+  let base = matchedKb ? matchedKb.answer : `Thank you for reaching out to Agenvy PVT. LTD., ${contact.name.split(' ')[0]}. Our team is reviewing your request for ${contact.company} and will assist right away.`;
+  if (tone === 'Friendly') base = `Hey ${contact.name.split(' ')[0]}! 😊 ` + base;
+  if (tone === 'Concise') base = matchedKb ? matchedKb.answer : `Hi ${contact.name.split(' ')[0]}, happy to help ${contact.company}. Let us know a good time to connect.`;
+  if (tone === 'Closing') base = base + ` Shall I lock in the next step for ${contact.company} today?`;
+  if (customInstruction) base += ` (${customInstruction})`;
+
+  return { intent, sentiment, matchedKb, reply: base };
+}
+
+function renderInbox(root) {
+  const now = Date.now();
+  let list = state.threads.filter(t => {
+    if (inboxFilter.queue === 'open' && t.status !== 'open') return false;
+    if (inboxFilter.queue === 'mine' && t.owner !== currentUser.name) return false;
+    if (inboxFilter.queue === 'unassigned' && t.owner !== 'Unassigned') return false;
+    if (inboxFilter.queue === 'snoozed' && t.status !== 'snoozed') return false;
+    if (inboxFilter.queue === 'resolved' && t.status !== 'resolved') return false;
+    if (inboxFilter.label !== 'all' && !t.labels.includes(inboxFilter.label)) return false;
+    if (inboxFilter.search) {
+      const c = getContact(t.contactId);
+      const q = inboxFilter.search.toLowerCase();
+      if (!c.name.toLowerCase().includes(q) && !c.company.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (inboxFilter.sort === 'newest') list.sort((a, b) => b.lastMessageAt - a.lastMessageAt);
+  if (inboxFilter.sort === 'unassigned') list.sort((a, b) => (a.owner === 'Unassigned' ? -1 : 1));
+  if (inboxFilter.sort === 'sla') list.sort((a, b) => a.windowExpiresAt - b.windowExpiresAt);
+
+  const thread = state.threads.find(t => t.id === activeThreadId) || list[0] || state.threads[0];
+  if (thread) activeThreadId = thread.id;
+  const contact = thread ? getContact(thread.contactId) : null;
+  const deal = thread ? state.deals.find(d => d.contactId === thread.contactId) : null;
+  const aiInfo = thread ? generateAiReply(thread, copilotTone) : null;
+  const expired = thread ? thread.windowExpiresAt <= now : false;
+  const hrsLeft = thread ? Math.max(0, Math.floor((thread.windowExpiresAt - now) / 3600000)) : 0;
+
+  root.innerHTML = `
+    <div class="inbox-layout">
+      <div class="inbox-pane">
+        <div class="pane-head">
+          <input class="input" placeholder="Search contact or company..." value="${inboxFilter.search}" oninput="inboxFilter.search=this.value;renderView();" />
+          <div class="queue-tabs">
+            ${['open', 'mine', 'unassigned', 'snoozed', 'resolved'].map(q => `
+              <button class="q-tab ${inboxFilter.queue === q ? 'active' : ''}" onclick="inboxFilter.queue='${q}';renderView();">${q[0].toUpperCase() + q.slice(1)}</button>
+            `).join('')}
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <select class="input" style="padding:5px 8px;font-size:12px;" onchange="inboxFilter.sort=this.value;renderView();">
+              <option value="newest" ${inboxFilter.sort==='newest'?'selected':''}>Sort: Newest</option>
+              <option value="sla" ${inboxFilter.sort==='sla'?'selected':''}>Sort: SLA Risk</option>
+              <option value="unassigned" ${inboxFilter.sort==='unassigned'?'selected':''}>Sort: Unassigned</option>
+            </select>
+          </div>
+        </div>
+        <div class="thread-list">
+          ${list.length ? list.map(t => {
+            const c = getContact(t.contactId);
+            const last = t.messages[t.messages.length - 1];
+            return `
+              <div class="thread-item ${t.id === activeThreadId ? 'active' : ''}" onclick="selectThread('${t.id}')">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:13.5px;">${c.name}</strong>
+                  ${t.unread ? `<span class="tag">${t.unread}</span>` : ''}
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);">${c.company} · ${t.owner}</div>
+                <div style="font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${last ? last.text : ''}</div>
+              </div>
+            `;
+          }).join('') : `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">No threads in this queue.</div>`}
+        </div>
+      </div>
+
+      <div class="inbox-pane">
+        ${thread ? `
+          <div class="pane-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:15px;">${contact.name} <span style="font-weight:500;color:var(--text-muted);font-size:12.5px;">(${contact.company})</span></div>
+              <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                <span class="tag ${expired ? 'tag-danger' : 'tag-success'}">${expired ? '24h Window Expired — Template Required' : `24h Window: ${hrsLeft}h left`}</span>
+                <span class="tag">${thread.status.toUpperCase()}</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <select class="input" style="padding:5px 8px;font-size:12px;width:auto;" onchange="reassignThread('${thread.id}', this.value)">
+                ${['Unassigned', 'Aarav Sharma', 'Pranav Kulkarni', 'Priya Nair', 'Ananya Iyer'].map(o => `<option ${thread.owner===o?'selected':''}>${o}</option>`).join('')}
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="setThreadStatus('${thread.id}', '${thread.status==='resolved'?'open':'resolved'}')">${thread.status==='resolved'?'Reopen':'Resolve'}</button>
+              <button class="btn btn-outline btn-sm" onclick="setThreadStatus('${thread.id}', 'snoozed')">Snooze</button>
+              <button class="btn btn-primary btn-sm" onclick="simulateInbound('${thread.id}')">Simulate Msg</button>
+            </div>
+          </div>
+
+          <div class="msg-stream" id="msgStream">
+            ${thread.messages.map(m => {
+              if (m.type === 'sys') return `<div class="bubble sys">${m.text}</div>`;
+              if (m.type === 'note') return `<div class="bubble note"><strong>Internal Note (${m.author || 'Team'}):</strong> ${m.text}</div>`;
+              return `
+                <div class="bubble ${m.type}">
+                  <div>${m.text}</div>
+                  ${m.attachment ? `<div style="margin-top:6px;font-size:11.5px;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,0.12);">📎 ${m.attachment}</div>` : ''}
+                  <div style="font-size:10px;opacity:0.75;margin-top:4px;text-align:right;">
+                    ${new Date(m.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+                    ${m.type === 'out' ? (m.tick === 'read' ? ' ✓✓' : ' ✓') : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="composer">
+            <div id="macroPopup" class="macro-popup hidden"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div style="display:flex;gap:6px;">
+                <button class="q-tab ${composerMode==='reply'?'active':''}" onclick="composerMode='reply';renderView();">WhatsApp Reply</button>
+                <button class="q-tab ${composerMode==='note'?'active':''}" onclick="composerMode='note';renderView();">Internal Note</button>
+              </div>
+              <span style="font-size:11px;color:var(--text-muted);">Type <code>/</code> for macros</span>
+            </div>
+            ${expired && composerMode === 'reply' ? `
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select class="input" id="tplSelect">
+                  ${state.templates.map(tp => `<option value="${tp.id}">${tp.name} (${tp.category})</option>`).join('')}
+                </select>
+                <button class="btn btn-primary" onclick="sendApprovedTemplate('${thread.id}')">Send Approved Template</button>
+              </div>
+            ` : `
+              <div style="display:flex;gap:8px;">
+                <input class="input" id="composerInput" placeholder="${composerMode==='note'?'Write internal team note (@mention)...':'Type WhatsApp message or /macro...'}" value="${copilotDraft.replace(/"/g,'&quot;')}" oninput="handleComposerInput(this.value, '${thread.id}')" onkeydown="if(event.key==='Enter') sendComposer('${thread.id}')" />
+                <button class="btn btn-primary" onclick="sendComposer('${thread.id}')">Send</button>
+              </div>
+            `}
+          </div>
+        ` : `<div style="padding:30px;">Select a thread</div>`}
+      </div>
+
+      <div class="inbox-pane" style="padding:14px;overflow-y:auto;">
+        ${thread ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;">AI Reply Copilot</strong>
+            <select class="input" style="padding:4px 7px;font-size:11.5px;width:auto;" onchange="setAiMode('${thread.id}', this.value)">
+              ${['Copilot', 'Auto', 'Manual'].map(m => `<option ${thread.aiMode===m?'selected':''}>${m}</option>`).join('')}
+            </select>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tag">${aiInfo.intent}</span>
+            <span class="tag tag-success">${aiInfo.sentiment}</span>
+            ${aiInfo.matchedKb ? `<span class="tag tag-warn">KB: ${aiInfo.matchedKb.title}</span>` : ''}
+          </div>
+          <div style="margin-top:10px;">
+            <label style="font-size:11px;color:var(--text-muted);font-weight:600;">Tone</label>
+            <select class="input" style="margin-top:4px;padding:6px 8px;font-size:12px;" onchange="copilotTone=this.value;renderView();">
+              ${['Consultative', 'Friendly', 'Concise', 'Closing'].map(t => `<option ${copilotTone===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--brand-50);border:1px solid var(--brand-100);font-size:12.5px;">
+            ${aiInfo.reply}
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="copilotDraft=\`${aiInfo.reply.replace(/`/g,'\\`')}\`;renderView();">Use</button>
+            <button class="btn btn-primary btn-sm" onclick="sendAiDirect('${thread.id}', \`${aiInfo.reply.replace(/`/g,'\\`')}\`)">Send</button>
+            <button class="btn btn-outline btn-sm" onclick="summarizeThread('${thread.id}')">Summarize</button>
+          </div>
+          ${copilotSummary ? `<div style="margin-top:8px;font-size:12px;padding:8px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);">${copilotSummary}</div>` : ''}
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+          <strong style="font-size:13.5px;">CRM Context</strong>
+          <div style="font-size:12.5px;margin-top:8px;">
+            <div><strong>Phone:</strong> ${contact.phone}</div>
+            <div><strong>Segment:</strong> ${contact.segment}</div>
+            ${deal ? `
+              <div style="margin-top:8px;">
+                <label style="font-size:11px;color:var(--text-muted);font-weight:600;">Deal Stage (${fmtMoney(deal.valueInr)})</label>
+                <select class="input" style="margin-top:4px;padding:6px 8px;font-size:12px;" onchange="moveDealStage('${deal.id}', this.value)">
+                  ${STAGES.map(s => `<option ${deal.stage===s?'selected':''}>${s}</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+  const stream = document.getElementById('msgStream');
+  if (stream) stream.scrollTop = stream.scrollHeight;
+}
+
+function selectThread(id) {
+  activeThreadId = id;
+  const t = state.threads.find(x => x.id === id);
+  if (t) t.unread = 0;
+  copilotDraft = '';
+  copilotSummary = '';
+  persistState();
+  renderView();
+}
+
+function reassignThread(id, owner) {
+  const t = state.threads.find(x => x.id === id);
+  if (!t) return;
+  t.owner = owner;
+  t.messages.push({ id: 'm' + Date.now(), type: 'sys', text: `Owner changed to ${owner} by ${currentUser.name}`, ts: Date.now() });
+  state.auditLogs.unshift({ id: 'al' + Date.now(), ts: new Date().toISOString(), text: `Thread ${getContact(t.contactId).name} reassigned to ${owner}` });
+  persistState();
+  renderView();
+}
+
+function setThreadStatus(id, status) {
+  const t = state.threads.find(x => x.id === id);
+  if (!t) return;
+  t.status = status;
+  t.messages.push({ id: 'm' + Date.now(), type: 'sys', text: `Thread marked ${status} by ${currentUser.name}`, ts: Date.now() });
+  persistState();
+  renderNav();
+  renderView();
+}
+
+function setAiMode(id, mode) {
+  const t = state.threads.find(x => x.id === id);
+  if (!t) return;
+  t.aiMode = mode;
+  persistState();
+  toast(`AI mode set to ${mode}`);
+}
+
+function handleComposerInput(val, threadId) {
+  copilotDraft = val;
+  const pop = document.getElementById('macroPopup');
+  if (!pop) return;
+  if (val.startsWith('/')) {
+    const matches = state.macros.filter(m => m.slash.startsWith(val.toLowerCase()));
+    if (matches.length) {
+      pop.innerHTML = matches.map(m => `
+        <div class="macro-opt" onclick="applyMacro('${m.id}', '${threadId}')">
+          <strong>${m.slash}</strong> — ${m.title}
+        </div>
+      `).join('');
+      pop.classList.remove('hidden');
+      return;
+    }
+  }
+  pop.classList.add('hidden');
+}
+
+function applyMacro(macroId, threadId) {
+  const m = state.macros.find(x => x.id === macroId);
+  const t = state.threads.find(x => x.id === threadId);
+  if (!m || !t) return;
+  const c = getContact(t.contactId);
+  const d = state.deals.find(x => x.contactId === t.contactId);
+  copilotDraft = m.text
+    .replace(/\{\{first_name\}\}/g, c.name.split(' ')[0])
+    .replace(/\{\{company\}\}/g, c.company)
+    .replace(/\{\{deal_value\}\}/g, d ? fmtMoney(d.valueInr) : '₹2,40,000')
+    .replace(/\{\{agent_name\}\}/g, currentUser.name);
+  document.getElementById('macroPopup').classList.add('hidden');
+  renderView();
+}
+
+function sendComposer(threadId) {
+  const inp = document.getElementById('composerInput');
+  const text = (inp ? inp.value : copilotDraft).trim();
+  if (!text) return;
+  const t = state.threads.find(x => x.id === threadId);
+  if (!t) return;
+  if (composerMode === 'note') {
+    t.messages.push({ id: 'm' + Date.now(), type: 'note', text, ts: Date.now(), author: currentUser.name });
+  } else {
+    t.messages.push({ id: 'm' + Date.now(), type: 'out', text, ts: Date.now(), tick: 'read' });
+    state.metrics.totalMessages++;
+    state.metrics.sent++;
+    state.metrics.read++;
+  }
+  t.lastMessageAt = Date.now();
+  copilotDraft = '';
+  persistState();
+  renderView();
+}
+
+function sendAiDirect(threadId, text) {
+  const t = state.threads.find(x => x.id === threadId);
+  if (!t) return;
+  if (t.windowExpiresAt <= Date.now()) return toast('24h window expired — send an Approved Template first');
+  t.messages.push({ id: 'm' + Date.now(), type: 'out', text, ts: Date.now(), tick: 'read' });
+  state.metrics.totalMessages++;
+  state.metrics.sent++;
+  state.metrics.autoReplies++;
+  t.lastMessageAt = Date.now();
+  persistState();
+  renderView();
+}
+
+function sendApprovedTemplate(threadId) {
+  const sel = document.getElementById('tplSelect');
+  const tpl = state.templates.find(x => x.id === sel.value);
+  const t = state.threads.find(x => x.id === threadId);
+  if (!tpl || !t) return;
+  const c = getContact(t.contactId);
+  const text = tpl.body.replace(/\{\{first_name\}\}/g, c.name.split(' ')[0]).replace(/\{\{company\}\}/g, c.company).replace(/\{\{deal_value\}\}/g, '₹2,20,000');
+  t.messages.push({ id: 'm' + Date.now(), type: 'out', text: `[Template: ${tpl.name}] ${text}`, ts: Date.now(), tick: 'read' });
+  t.windowExpiresAt = Date.now() + 24 * 3600 * 1000;
+  state.metrics.totalMessages++;
+  state.metrics.sent++;
+  persistState();
+  renderView();
+  toast('Approved template sent & 24h window reopened');
+}
+
+function simulateInbound(threadId) {
+  const t = state.threads.find(x => x.id === threadId);
+  if (!t) return;
+  const samples = [
+    'Can you share enterprise pricing and GST details?',
+    'We want to book a demo for our sales team this week.',
+    'Does Agenvy support Meta Cloud API webhooks?'
+  ];
+  const msg = samples[Math.floor(Math.random() * samples.length)];
+  t.messages.push({ id: 'm' + Date.now(), type: 'in', text: msg, ts: Date.now() });
+  t.windowExpiresAt = Date.now() + 24 * 3600 * 1000;
+  t.lastMessageAt = Date.now();
+  state.metrics.totalMessages++;
+  state.metrics.received++;
+  if (t.aiMode === 'Auto') {
+    const ai = generateAiReply(t, copilotTone);
+    t.messages.push({ id: 'm' + (Date.now() + 1), type: 'out', text: `[Auto AI] ${ai.reply}`, ts: Date.now() + 1, tick: 'read' });
+    state.metrics.totalMessages++;
+    state.metrics.sent++;
+    state.metrics.autoReplies++;
+  }
+  persistState();
+  renderView();
+  toast(t.aiMode === 'Auto' ? 'Simulated inbound + Auto AI reply sent!' : 'Simulated inbound customer message');
+}
+
+function summarizeThread(threadId) {
+  const t = state.threads.find(x => x.id === threadId);
+  const c = getContact(t.contactId);
+  copilotSummary = `Summary for ${c.name} (${c.company}): ${t.messages.length} messages exchanged. Status: ${t.status}. Next task: ${t.tasks[0] || 'Follow up on commercial quote'}.`;
+  renderView();
+}
+
+function renderPipeline(root) {
+  const openDeals = state.deals.filter(d => d.stage !== 'Won' && d.stage !== 'Lost');
+  const openTotal = openDeals.reduce((s, d) => s + d.valueInr, 0);
+  const weighted = openDeals.reduce((s, d) => s + d.valueInr * (STAGE_WEIGHTS[d.stage] || 0), 0);
+  const wonTotal = state.deals.filter(d => d.stage === 'Won').reduce((s, d) => s + d.valueInr, 0);
+  const closed = state.deals.filter(d => d.stage === 'Won' || d.stage === 'Lost');
+  const winRate = closed.length ? Math.round((state.deals.filter(d => d.stage === 'Won').length / closed.length) * 100) : 0;
+
+  root.innerHTML = `
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="card"><div style="font-size:12px;color:var(--text-muted);">Open Pipeline</div><div style="font-size:22px;font-weight:800;">${fmtMoney(openTotal)}</div></div>
+      <div class="card"><div style="font-size:12px;color:var(--text-muted);">Weighted Forecast</div><div style="font-size:22px;font-weight:800;">${fmtMoney(weighted)}</div></div>
+      <div class="card"><div style="font-size:12px;color:var(--text-muted);">Closed Won</div><div style="font-size:22px;font-weight:800;color:var(--success);">${fmtMoney(wonTotal)}</div></div>
+      <div class="card"><div style="font-size:12px;color:var(--text-muted);">Win Rate</div><div style="font-size:22px;font-weight:800;">${winRate}%</div></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div style="display:flex;gap:6px;">
+        <button class="btn ${pipelineMode==='kanban'?'btn-primary':'btn-outline'} btn-sm" onclick="pipelineMode='kanban';renderView();">Kanban</button>
+        <button class="btn ${pipelineMode==='table'?'btn-primary':'btn-outline'} btn-sm" onclick="pipelineMode='table';renderView();">Table</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openDealModal()">+ New Deal</button>
+    </div>
+
+    ${pipelineMode === 'kanban' ? `
+      <div class="kanban">
+        ${STAGES.map(stage => {
+          const cards = state.deals.filter(d => d.stage === stage);
+          return `
+            <div class="k-col" ondragover="event.preventDefault()" ondrop="dropDeal(event, '${stage}')">
+              <div class="k-col-head"><span>${stage}</span><span class="tag">${cards.length}</span></div>
+              ${cards.map(d => `
+                <div class="deal-card" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${d.id}')">
+                  <div style="font-weight:700;font-size:13.5px;">${d.title}</div>
+                  <div style="font-size:12px;color:var(--text-muted);">${d.company} · ${d.owner}</div>
+                  <div style="font-weight:800;margin:6px 0;color:var(--brand-600);">${fmtMoney(d.valueInr)}</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                    ${d.staleDays >= 5 ? `<span class="tag tag-warn">Stale ${d.staleDays}d</span>` : `<span></span>`}
+                    <button class="btn btn-outline btn-sm" onclick="jumpToChat('${d.contactId}')">Chat</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    ` : `
+      <div class="card">
+        <table>
+          <thead><tr><th>Deal</th><th>Company</th><th>Stage</th><th>Value</th><th>Owner</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${state.deals.map(d => `
+              <tr>
+                <td><strong>${d.title}</strong></td>
+                <td>${d.company}</td>
+                <td>
+                  <select class="input" style="padding:4px 8px;width:auto;" onchange="moveDealStage('${d.id}', this.value)">
+                    ${STAGES.map(s => `<option ${d.stage===s?'selected':''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+                <td>${fmtMoney(d.valueInr)}</td>
+                <td>${d.owner}</td>
+                <td>
+                  <button class="btn btn-outline btn-sm" onclick="jumpToChat('${d.contactId}')">Chat</button>
+                  <button class="btn btn-outline btn-sm" onclick="deleteDeal('${d.id}')">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
+function dropDeal(e, stage) {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text/plain');
+  moveDealStage(id, stage);
+}
+
+function moveDealStage(id, stage) {
+  const d = state.deals.find(x => x.id === id);
+  if (!d) return;
+  d.stage = stage;
+  d.staleDays = 0;
+  state.auditLogs.unshift({ id: 'al' + Date.now(), ts: new Date().toISOString(), text: `Deal "${d.title}" moved to ${stage} by ${currentUser.name}` });
+  persistState();
+  renderNav();
+  renderView();
+}
+
+function jumpToChat(contactId) {
+  const t = state.threads.find(x => x.contactId === contactId);
+  if (t) activeThreadId = t.id;
+  setView('inbox');
+}
+
+function deleteDeal(id) {
+  state.deals = state.deals.filter(d => d.id !== id);
+  persistState();
+  renderNav();
+  renderView();
+}
+
+function openDealModal() {
+  openModal(`
+    <h3 style="margin-bottom:14px;">Create New Deal</h3>
+    <div class="field"><label>Deal Title</label><input class="input" id="mDealTitle" placeholder="Enterprise WhatsApp Rollout" /></div>
+    <div class="field"><label>Contact</label>
+      <select class="input" id="mDealContact">${state.contacts.map(c => `<option value="${c.id}">${c.name} (${c.company})</option>`).join('')}</select>
+    </div>
+    <div class="field"><label>Value (INR)</label><input class="input" id="mDealVal" type="number" value="250000" /></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveNewDeal()">Create Deal</button>
+    </div>
+  `);
+}
+
+function saveNewDeal() {
+  const title = document.getElementById('mDealTitle').value.trim();
+  const contactId = document.getElementById('mDealContact').value;
+  const valueInr = Number(document.getElementById('mDealVal').value || 0);
+  if (!title) return;
+  const c = getContact(contactId);
+  state.deals.push({ id: 'dl' + Date.now(), title, company: c.company, contactId, stage: 'New Lead', valueInr, owner: currentUser.name, staleDays: 0 });
+  persistState();
+  closeModal();
+  renderNav();
+  renderView();
+}
+
+function renderDevice(root) {
+  root.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <h3>WhatsApp Business Line</h3>
+        <p style="color:var(--text-muted);font-size:13px;margin:8px 0;">Commercial Meta Cloud API &amp; Multi-Agent Sync</p>
+        <div style="margin:14px 0;">
+          <div><strong>Number:</strong> ${state.device.phone}</div>
+          <div><strong>Status:</strong> <span class="tag ${state.device.paired?'tag-success':'tag-danger'}">${state.device.paired?'Connected':'Unpaired'}</span></div>
+        </div>
+        <button class="btn ${state.device.paired?'btn-outline':'btn-primary'}" onclick="toggleDevicePair()">${state.device.paired?'Unpair Device':'Pair Again'}</button>
+      </div>
+      <div class="card">
+        <h3>Meta Cloud API Webhook</h3>
+        <p style="color:var(--text-muted);font-size:13px;margin:8px 0;">Point your Meta Developer App webhook to:</p>
+        <div class="field"><label>Callback URL</label><input class="input" readonly value="${location.origin}/api/webhooks/whatsapp" /></div>
+        <div class="field"><label>Verify Token</label><input class="input" readonly value="agenvy_verify_token_2026" /></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCampaigns(root) {
+  root.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Broadcast Campaigns</h3>
+        <button class="btn btn-primary btn-sm" onclick="addCampaign()">+ Quick Campaign</button>
+      </div>
+      <table>
+        <thead><tr><th>Campaign</th><th>Audience</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Status</th></tr></thead>
+        <tbody>
+          ${state.campaigns.map(c => `
+            <tr><td><strong>${c.name}</strong></td><td>${c.audience}</td><td>${c.sent}</td><td>${c.delivered}</td><td>${c.read}</td><td><span class="tag">${c.status}</span></td></tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function addCampaign() {
+  const name = prompt('Campaign name:', 'Q1 Enterprise Outreach');
+  if (!name) return;
+  state.campaigns.unshift({ id: 'cmp' + Date.now(), name, audience: '500 Contacts', sent: 500, delivered: 492, read: 410, status: 'Running' });
+  persistState();
+  renderView();
+}
+
+function renderTemplates(root) {
+  root.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Approved WhatsApp Templates</h3>
+        <button class="btn btn-primary btn-sm" onclick="addTemplate()">+ Add Template</button>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Body</th><th></th></tr></thead>
+        <tbody>
+          ${state.templates.map(t => `
+            <tr>
+              <td><code>${t.name}</code></td><td>${t.category}</td><td><span class="tag tag-success">${t.status}</span></td>
+              <td style="max-width:380px;">${t.body}</td>
+              <td><button class="btn btn-outline btn-sm" onclick="state.templates=state.templates.filter(x=>x.id!=='${t.id}');persistState();renderView();">Delete</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function addTemplate() {
+  const name = prompt('Template slug (e.g. renewal_notice):');
+  const body = name ? prompt('Template body (supports {{first_name}}, {{company}}):') : '';
+  if (!name || !body) return;
+  state.templates.push({ id: 'tpl' + Date.now(), name, category: 'UTILITY', status: 'APPROVED', body });
+  persistState();
+  renderView();
+}
+
+function renderAI(root) {
+  root.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3>Knowledge Base Rules</h3>
+          <button class="btn btn-primary btn-sm" onclick="addKbRule()">+ Add Rule</button>
+        </div>
+        ${state.kbRules.map(r => `
+          <div style="padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;">
+              <strong>${r.title} <span class="tag">${r.keyword}</span></strong>
+              <button class="btn btn-outline btn-sm" onclick="state.kbRules=state.kbRules.filter(x=>x.id!=='${r.id}');persistState();renderView();">Remove</button>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">${r.answer}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card">
+        <h3>Live AI Sandbox</h3>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 12px;">Test how Agenvy Copilot grounds replies using your Knowledge Base.</p>
+        <input class="input" id="sbInput" placeholder="Ask a customer question (e.g. What is your pricing?)..." />
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="runSandbox()">Generate AI Reply</button>
+        <div id="sbOut" style="margin-top:12px;padding:12px;border-radius:10px;background:var(--brand-50);border:1px solid var(--brand-100);font-size:13px;" class="hidden"></div>
+      </div>
+    </div>
+  `;
+}
+
+function addKbRule() {
+  const keyword = prompt('Trigger keyword (e.g. security):');
+  const title = keyword ? prompt('Rule title:') : '';
+  const answer = title ? prompt('Grounded answer:') : '';
+  if (!keyword || !title || !answer) return;
+  state.kbRules.push({ id: 'kb' + Date.now(), keyword, title, answer });
+  persistState();
+  renderView();
+}
+
+function runSandbox() {
+  const q = document.getElementById('sbInput').value.trim();
+  if (!q) return;
+  const fakeThread = { contactId: state.contacts[0].id, messages: [{ type: 'in', text: q }] };
+  const res = generateAiReply(fakeThread, 'Consultative');
+  const out = document.getElementById('sbOut');
+  out.innerHTML = `<strong>Intent:</strong> ${res.intent}<br/><strong>Reply:</strong> ${res.reply}`;
+  out.classList.remove('hidden');
+}
+
+function renderReports(root) {
+  root.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <h3>Weekly Performance &amp; AI Adoption</h3>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
+          <div><div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>AI Reply Adoption</span><strong>68%</strong></div><div class="bar-track"><div class="bar-fill" style="width:68%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>SLA Compliance (&lt;${state.settings.slaMinutes}m)</span><strong>94%</strong></div><div class="bar-track"><div class="bar-fill" style="width:94%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>Delivery Rate</span><strong>${state.metrics.deliveryRate}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${state.metrics.deliveryRate}%;"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>System Audit Log</h3>
+        <div style="margin-top:10px;max-height:260px;overflow-y:auto;">
+          ${state.auditLogs.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;"><span style="color:var(--text-muted);">${new Date(a.ts).toLocaleString()}</span> — ${a.text}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderContacts(root) {
+  root.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Contacts Directory</h3>
+        <button class="btn btn-outline btn-sm" onclick="exportContactsCsv()">Export CSV</button>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Company</th><th>Phone</th><th>Segment</th><th>Gender</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${state.contacts.map(c => `
+            <tr>
+              <td><strong>${c.name}</strong></td><td>${c.company}</td><td>${c.phone}</td><td><span class="tag">${c.segment}</span></td><td>${c.gender}</td>
+              <td><button class="btn btn-primary btn-sm" onclick="jumpToChat('${c.id}')">+ Message</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function exportContactsCsv() {
+  const rows = [['Name', 'Company', 'Phone', 'Email', 'Segment', 'Gender'], ...state.contacts.map(c => [c.name, c.company, c.phone, c.email, c.segment, c.gender])];
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'agenvy_contacts.csv';
+  a.click();
+}
+
+function renderSettings(root) {
+  root.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <h3>Agent Availability &amp; SLA</h3>
+        <div class="field" style="margin-top:12px;">
+          <label>SLA Response Threshold (minutes)</label>
+          <input class="input" type="number" value="${state.settings.slaMinutes}" onchange="state.settings.slaMinutes=Number(this.value||15);persistState();toast('SLA updated');" />
+        </div>
+        ${Object.keys(state.settings.agentAvailability).map(name => `
+          <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <span>${name}</span>
+            <input type="checkbox" ${state.settings.agentAvailability[name]?'checked':''} onchange="state.settings.agentAvailability['${name}']=this.checked;persistState();" />
+          </label>
+        `).join('')}
+      </div>
+      <div class="card">
+        <h3>Workspace Maintenance</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin:8px 0 16px;">Reset demo metrics, inbox threads, and pipeline deals back to factory defaults.</p>
+        <button class="btn btn-danger" onclick="resetDemoData()">Reset Demo Data</button>
+      </div>
+    </div>
+  `;
+}
+
+async function resetDemoData() {
+  state = defaultState();
+  await persistState();
+  renderNav();
+  renderView();
+  toast('Demo data reset');
+}
+
+function openModal(html) {
+  document.getElementById('modalBox').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.add('hidden');
+}
+
+function openCmdPalette() {
+  openModal(`
+    <h3 style="margin-bottom:10px;">Quick Jump (Ctrl+K)</h3>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      ${NAV_ITEMS.map(n => `<button class="btn btn-outline" style="justify-content:flex-start;" onclick="closeModal();setView('${n.id}')">Go to ${n.label}</button>`).join('')}
+    </div>
+  `);
+}
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (currentUser) openCmdPalette();
+  }
+});
+
+if (authToken && currentUser) {
+  enterApp();
+}
+</script>
+</body>
+</html>

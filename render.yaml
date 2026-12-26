@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: agenvy-crm
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: WHATSAPP_VERIFY_TOKEN
+        value: agenvy_verify_token_2026
